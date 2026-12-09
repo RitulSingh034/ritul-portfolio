@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ritul Singh | Creative Developer</title>
+    <meta name="description" content="The personal portfolio of Ritul Singh, Computer Engineering student and aspiring developer.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+/* =====================================
+   JOURNEY DIARY
+===================================== */
+
+.journey .diary-scene {
+    max-width: 1000px;
+    margin: 65px auto 20px;
+    padding: 15px;
+    perspective: 2000px;
+}
+
+.journey .diary-book {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 850px;
+    height: 470px;
+    margin: auto;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 25px 25px rgba(70,50,55,.15));
+}
+
+.journey .diary-left {
+    position: relative;
+    padding: 45px 40px;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 34px,
+            rgba(173,157,141,.15) 35px
+        ),
+        #fffdf6;
+    border: 1px solid #e9d9d0;
+    border-radius: 8px 0 0 8px;
+    box-shadow: inset -8px 0 15px rgba(80,60,50,.07);
+}
+
+.journey .diary-left::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 22px;
+    border-left: 1px solid rgba(222,154,176,.45);
+}
+
+.journey .diary-small-label,
+.journey .diary-page-label,
+.journey .diary-page-date {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a17e8b;
+}
+
+.journey .diary-flower {
+    font-size: 45px;
+    color: #d99ab2;
+    margin: 30px 0 10px;
+}
+
+.journey .diary-left h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 40px;
+    color: #71805e;
+    font-weight: 500;
+    margin: 10px 0 20px;
+}
+
+.journey .diary-left p {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    line-height: 1.55;
+    color: #77716b;
+}
+
+.journey .diary-signature {
+    display: block;
+    margin-top: 22px;
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    color: #bc8098;
+}
+
+.journey .diary-right {
+    position: relative;
+    background: #fffdf6;
+    border: 1px solid #e9d9d0;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    transform-style: preserve-3d;
+    box-shadow: inset 8px 0 15px rgba(80,60,50,.05);
+}
+
+.journey .diary-page {
+    position: absolute;
+    inset: 0;
+    padding: 12px;
+    background: #fffdf6;
+    border: 1px solid #e9d9d0;
+    border-radius: 0 8px 8px 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.1s cubic-bezier(.2,.65,.2,1);
+    backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.journey .diary-page.is-flipped {
+    transform: rotateY(-180deg);
+}
+
+.journey .diary-page-inner {
+    position: relative;
+    height: 100%;
+    padding: 45px 38px;
+    border-left: 5px solid #e5b2c6;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 34px,
+            rgba(173,157,141,.16) 35px
+        );
+}
+
+.journey .diary-page-date {
+    margin-top: 50px;
+    color: #82936d;
+}
+
+.journey .diary-page-inner h3 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
+    font-weight: 500;
+    color: #626b51;
+    margin: 18px 0;
+}
+
+.journey .diary-page-inner p {
+    max-width: 350px;
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    line-height: 1.5;
+    color: #77716c;
+}
+
+.journey .diary-page-number {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #b28b99;
+}
+
+.journey .diary-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    padding: 13px;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.3s cubic-bezier(.2,.65,.2,1);
+    backface-visibility: hidden;
+    border-radius: 0 8px 8px 0;
+    background:
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,.25), transparent 25%),
+        linear-gradient(135deg, #e7a9bf, #d78da9 55%, #9eae83);
+    box-shadow:
+        inset 5px 0 12px rgba(95,48,66,.16),
+        inset -3px 0 8px rgba(255,255,255,.25);
+    cursor: pointer;
+}
+
+.journey .diary-cover.is-open {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+}
+
+.journey .cover-border {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255,255,255,.65);
+    outline: 1px solid rgba(255,255,255,.35);
+    outline-offset: -7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fffaf4;
+    position: relative;
+}
+
+.journey .cover-top,
+.journey .cover-name,
+.journey .cover-bottom {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.journey .cover-flower {
+    font-size: 52px;
+    margin: 30px 0 10px;
+    color: #fff3e8;
+    animation: diaryFlowerFloat 3s ease-in-out infinite;
+}
+
+.journey .cover-border h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(43px, 7vw, 65px);
+    font-weight: 400;
+    line-height: 1;
+    margin: 10px 0 28px;
+    color: #fffaf4;
+}
+
+.journey .cover-bottom {
+    position: absolute;
+    bottom: 25px;
+}
+
+@keyframes diaryFlowerFloat {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+.journey .diary-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.journey .diary-control {
+    border: 1px solid #d7a7b9;
+    background: rgba(255,255,255,.75);
+    color: #916d7d;
+    padding: 12px 20px;
+    border-radius: 40px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.journey .diary-control:hover:not(:disabled) {
+    background: #d994af;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.journey .diary-control:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.journey .diary-progress {
+    min-width: 80px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #987c87;
+    letter-spacing: 2px;
+}
+
+.journey .diary-hint {
+    text-align: center;
+    margin-top: 22px;
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    color: #a27f8d;
+}
+
+@media (max-width: 650px) {
+    .journey .diary-scene {
+        padding: 5px;
+        margin-top: 40px;
+    }
+
+    .journey .diary-book {
+        height: 420px;
+    }
+
+    .journey .diary-left {
+        padding: 32px 18px 25px 25px;
+    }
+
+    .journey .diary-left::before {
+        left: 12px;
+    }
+
+    .journey .diary-left h3 {
+        font-size: 29px;
+    }
+
+    .journey .diary-left p {
+        font-size: 17px;
+    }
+
+    .journey .diary-flower {
+        font-size: 30px;
+        margin-top: 25px;
+    }
+
+    .journey .diary-page-inner {
+        padding: 32px 17px;
+    }
+
+    .journey .diary-page-inner h3 {
+        font-size: 27px;
+    }
+
+    .journey .diary-page-inner p {
+        font-size: 17px;
+    }
+
+    .journey .diary-page-date,
+    .journey .diary-page-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .journey .cover-top {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .journey .cover-border h3 {
+        font-size: 38px;
+    }
+
+    .journey .diary-controls {
+        gap: 9px;
+    }
+
+    .journey .diary-control {
+        padding: 11px 12px;
+        font-size: 9px;
+    }
+
+    .journey .diary-progress {
+        min-width: 65px;
+        font-size: 9px;
+    }
+}
+
+/* =====================================
+   TULIP SECTION
+===================================== */
+
+.curiosity-section {
+    text-align: center;
+    padding: 100px 20px 90px;
+    overflow: hidden;
+}
+
+.curiosity-heading {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.curiosity-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.curiosity-heading h2 em {
+    color: #c77e9a;
+}
+
+.curiosity-heading p {
+    max-width: 570px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+.curiosity-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #9aab83;
+}
+
+.flower-stage {
+    position: relative;
+    height: 640px;
+    max-width: 1050px;
+    margin: 35px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: visible;
+}
+
+.curiosity-flower {
+    position: relative;
+    width: 500px;
+    height: 600px;
+    transform-origin: 50% 95%;
+    animation: naturalSway 6s ease-in-out infinite;
+}
+
+@keyframes naturalSway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg); }
+}
+
+/* PETAL SHAPE */
+
+.tulip-petal {
+    position: absolute;
+    display: block;
+    border: none;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow:
+        inset 9px 5px 18px rgba(255,255,255,.45),
+        inset -9px -12px 20px rgba(133,48,83,.17),
+        0 9px 18px rgba(130,67,91,.13);
+    transition:
+        filter .3s ease,
+        transform .5s ease,
+        box-shadow .3s ease;
+}
+
+.tulip-petal:focus-visible {
+    outline: 3px solid #71805e;
+    outline-offset: 5px;
+}
+
+.tulip-petal::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    width: 2px;
+    height: 80%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        transparent,
+        rgba(255,255,255,.55),
+        rgba(255,255,255,.12),
+        transparent
+    );
+    pointer-events: none;
+}
+
+.tulip-petal:hover {
+    filter: brightness(1.09);
+    box-shadow:
+        inset 9px 5px 18px rgba(255,255,255,.5),
+        inset -9px -12px 20px rgba(133,48,83,.17),
+        0 14px 25px rgba(130,67,91,.22);
+}
+
+/* BACK PETALS */
+
+.petal-back-left,
+.petal-back-right {
+    z-index: 1;
+    top: 45px;
+    width: 145px;
+    height: 255px;
+    background: linear-gradient(
+        135deg,
+        #c76d8d,
+        #e9a4b9 45%,
+        #d17a9b
+    );
+    pointer-events: none;
+}
+
+.petal-back-left {
+    left: 65px;
+    border-radius: 75% 25% 45% 55% / 75% 65% 35% 25%;
+    transform: rotate(-28deg);
+}
+
+.petal-back-right {
+    right: 65px;
+    border-radius: 25% 75% 55% 45% / 65% 75% 25% 35%;
+    transform: rotate(28deg);
+}
+
+/* THREE LARGE CLICKABLE PETALS */
+
+.petal-left,
+.petal-right {
+    z-index: 3;
+    top: 70px;
+    width: 185px;
+    height: 315px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 10px 75px;
+    font: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.petal-left {
+    left: 5px;
+    border-radius: 75% 25% 45% 55% / 75% 65% 35% 25%;
+    transform: rotate(-13deg);
+    background: linear-gradient(
+        130deg,
+        #f6c1d2,
+        #e99ab5 52%,
+        #cc7796
+    );
+}
+
+.petal-right {
+    right: 5px;
+    border-radius: 25% 75% 55% 45% / 65% 75% 25% 35%;
+    transform: rotate(13deg);
+    background: linear-gradient(
+        225deg,
+        #f6c1d2,
+        #e99ab5 52%,
+        #cc7796
+    );
+}
+
+.petal-center {
+    z-index: 4;
+    left: 50%;
+    top: 20px;
+    width: 190px;
+    height: 340px;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 48% 48% / 75% 75% 25% 25%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 8px 78px;
+    font: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    background: linear-gradient(
+        90deg,
+        #df8ba7,
+        #ffdbe5 45%,
+        #f2aec3 72%,
+        #d97d9e
+    );
+}
+
+/* PETAL LABELS */
+
+.petal-label {
+    position: relative;
+    z-index: 6;
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: #fffdf8;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    text-shadow: 0 2px 7px rgba(104,42,68,.4);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.petal-center .petal-label {
+    font-size: 19px;
+}
+
+/* PETAL HOVER */
+
+.petal-left:hover {
+    transform: rotate(-17deg) translateY(-7px);
+}
+
+.petal-right:hover {
+    transform: rotate(17deg) translateY(-7px);
+}
+
+.petal-center:hover {
+    transform: translateX(-50%) translateY(-8px);
+}
+
+.tulip-petal.is-selected {
+    filter: brightness(1.12);
+    box-shadow:
+        inset 9px 5px 18px rgba(255,255,255,.5),
+        inset -9px -12px 20px rgba(133,48,83,.17),
+        0 0 25px rgba(199,126,154,.4);
+}
+
+/* FLOWER BASE */
+
+.tulip-base {
+    position: absolute;
+    z-index: 5;
+    top: 330px;
+    left: 50%;
+    width: 145px;
+    height: 42px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        #58764b,
+        #a2b77a,
+        #607e4d
+    );
+    pointer-events: none;
+}
+
+/* =====================================
+   TULIP STEM
+===================================== */
+
+.tulip-stem {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 355px;
+    width: 20px;
+    height: 235px;
+
+    background: linear-gradient(
+        to right,
+        #3d633b,
+        #789c58,
+        #456b3d
+    );
+
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+
+
+/* =====================================
+   TULIP LEAVES (inline SVG, Safari-safe)
+   Placed below the petals so nothing covers them
+===================================== */
+
+.tulip-leaf {
+    position: absolute;
+    z-index: 4;
+    top: 392px;
+    width: 220px;
+    height: 200px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* LEFT LEAF */
+.tulip-leaf-left {
+    left: calc(50% - 217px);
+    transform-origin: 95% 98%;
+    animation: leafSwayLeft 5s ease-in-out infinite;
+}
+
+/* RIGHT LEAF */
+.tulip-leaf-right {
+    left: calc(50% - 3px);
+    transform-origin: 5% 98%;
+    animation: leafSwayRight 5s ease-in-out infinite;
+    animation-delay: .6s;
+}
+
+@keyframes leafSwayLeft {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(2deg); }
+}
+
+@keyframes leafSwayRight {
+    0%, 100% { transform: rotate(1.5deg); }
+    50% { transform: rotate(-2deg); }
+}
+
+/* FLOATING CODE DECORATIONS */
+
+.flower-code {
+    position: absolute;
+    z-index: 1;
+    color: #9aab83;
+    font-family: 'DM Mono', monospace;
+    opacity: .75;
+    animation: floatCode 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.flower-code-one {
+    top: 110px;
+    left: 9%;
+    font-size: 30px;
+}
+
+.flower-code-two {
+    top: 220px;
+    right: 9%;
+    font-size: 32px;
+    animation-delay: 1s;
+}
+
+.flower-code-three {
+    top: 50px;
+    right: 22%;
+    font-size: 23px;
+    animation-delay: 2s;
+}
+
+.flower-code-four {
+    bottom: 80px;
+    left: 15%;
+    font-size: 30px;
+    animation-delay: 1.5s;
+}
+
+@keyframes floatCode {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-13px) rotate(10deg); }
+}
+
+/* SKILLS POPUP */
+
+.flower-skill-info {
+    position: relative;
+    z-index: 20;
+    width: min(560px, 90%);
+    margin: -5px auto 35px;
+    padding: 25px 30px;
+    border: 1px solid rgba(207,151,172,.4);
+    border-radius: 22px;
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px rgba(133,80,103,.1);
+    text-align: center;
+    animation: skillAppear .45s ease both;
+}
+
+.flower-skill-info[hidden] {
+    display: none;
+}
+
+.flower-skill-info h3 {
+    margin: 0 0 12px;
+    color: #bd7894;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.flower-skill-info p {
+    margin: 0;
+    color: #766b70;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.flower-skill-info .skill-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.flower-skill-info .skill-list span {
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: #f7e5ec;
+    color: #98657a;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+}
+
+@keyframes skillAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ROAMING HONEYBEE */
+
+.honeybee {
+    position: absolute;
+    z-index: 10;
+    top: 80px;
+    left: 50%;
+    width: 48px;
+    height: 35px;
+    pointer-events: none;
+    animation: beeRoam 12s ease-in-out infinite;
+}
+
+.bee-body {
+    position: absolute;
+    width: 32px;
+    height: 20px;
+    top: 9px;
+    left: 8px;
+    border-radius: 50%;
+    background: repeating-linear-gradient(
+        90deg,
+        #f6c84b 0 8px,
+        #3d352c 8px 13px
+    );
+    border: 1px solid rgba(50,40,25,.35);
+    transform: rotate(-12deg);
+    box-shadow: 0 3px 7px rgba(70,50,20,.18);
+}
+
+.bee-body::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #29231e;
+    border-radius: 50%;
+    right: -2px;
+    top: 5px;
+}
+
+.bee-wing {
+    position: absolute;
+    width: 16px;
+    height: 12px;
+    top: 2px;
+    left: 14px;
+    border-radius: 80% 20% 70% 30%;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(180,170,150,.45);
+    transform-origin: bottom right;
+    animation: wingFlap .18s ease-in-out infinite alternate;
+}
+
+.bee-wing-two {
+    left: 22px;
+    top: 0;
+    animation-delay: .08s;
+    transform: rotate(35deg);
+}
+
+@keyframes wingFlap {
+    from { transform: rotate(-25deg) scaleY(.8); }
+    to { transform: rotate(25deg) scaleY(1.15); }
+}
+
+@keyframes beeRoam {
+    0% {
+        left: 68%;
+        top: 110px;
+        transform: rotate(10deg);
+    }
+    15% {
+        left: 78%;
+        top: 190px;
+        transform: rotate(35deg);
+    }
+    30% {
+        left: 65%;
+        top: 275px;
+        transform: rotate(170deg);
+    }
+    45% {
+        left: 48%;
+        top: 210px;
+        transform: rotate(210deg);
+    }
+    60% {
+        left: 28%;
+        top: 125px;
+        transform: rotate(160deg);
+    }
+    75% {
+        left: 15%;
+        top: 225px;
+        transform: rotate(30deg);
+    }
+    90% {
+        left: 42%;
+        top: 80px;
+        transform: rotate(-15deg);
+    }
+    100% {
+        left: 68%;
+        top: 110px;
+        transform: rotate(10deg);
+    }
+}
+
+.flower-instruction {
+    position: absolute;
+    z-index: 12;
+    top: 270px;
+    left: 2%;
+    width: 190px;
+    margin: 0;
+    text-align: left;
+    color: #a17c8b;
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+.flower-instruction span {
+    display: block;
+    margin-top: 6px;
+    font-size: 30px;
+    color: #c77e9a;
+}
+
+@media (max-width: 900px) {
+    .flower-instruction {
+        top: auto;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        text-align: center;
+    }
+
+    .flower-instruction span {
+        display: none;
+    }
+}
+
+/* CONTACT LINKS */
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.contact-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 21px;
+    border: 1px solid rgba(190,130,153,.4);
+    border-radius: 40px;
+    color: #916d7d;
+    background: rgba(255,255,255,.72);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    transition: .3s ease;
+}
+
+.contact-social-link:hover {
+    color: white;
+    background: #c77e9a;
+    border-color: #c77e9a;
+    transform: translateY(-4px);
+    box-shadow: 0 9px 20px rgba(160,95,120,.16);
+}
+
+.contact-social-link .social-icon {
+    font-size: 17px;
+}
+
+@media (max-width: 650px) {
+    .journey .diary-scene {
+        padding: 5px;
+    }
+
+    .journey .diary-book {
+        height: 420px;
+    }
+
+    .journey .diary-left {
+        padding: 32px 18px 25px 25px;
+    }
+
+    .journey .diary-left::before {
+        left: 12px;
+    }
+
+    .journey .diary-left h3 {
+        font-size: 29px;
+    }
+
+    .journey .diary-left p {
+        font-size: 17px;
+    }
+
+    .journey .diary-page-inner {
+        padding: 32px 17px;
+    }
+
+    .journey .diary-page-inner h3 {
+        font-size: 27px;
+    }
+
+    .journey .diary-page-inner p {
+        font-size: 17px;
+    }
+
+    .journey .cover-border h3 {
+        font-size: 38px;
+    }
+
+    .journey .diary-controls {
+        gap: 9px;
+    }
+
+    .journey .diary-control {
+        padding: 11px 12px;
+        font-size: 9px;
+    }
+
+    .curiosity-section {
+        padding: 75px 10px;
+    }
+
+    .flower-stage {
+        height: 490px;
+        transform: scale(.72);
+        transform-origin: top center;
+        margin-bottom: -125px;
+    }
+
+    .flower-code-one {
+        left: 1%;
+    }
+
+    .flower-code-two {
+        right: 1%;
+    }
+
+    .flower-code-three {
+        right: 5%;
+    }
+
+    .flower-code-four {
+        left: 5%;
+    }
+
+    .petal-label {
+        font-size: 16px;
+    }
+
+    .flower-skill-info {
+        padding: 22px 17px;
+    }
+
+    .contact-links {
+        gap: 10px;
+    }
+
+    .contact-social-link {
+        padding: 11px 15px;
+        font-size: 10px;
+    }
+
+    .flower-instruction {
+        top: auto;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 90%;
+        text-align: center;
+        font-size: 22px;
+    }
+
+    .flower-instruction span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .curiosity-flower,
+    .tulip-leaf,
+    .flower-code,
+    .honeybee,
+    .bee-wing {
+        animation: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <a href="#home" class="logo">R<span>.</span></a>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#curiosity">Curiosity</a>
+        <a href="#projects">Projects</a>
+    </nav>
+
+    <a href="#contact" class="nav-contact">Let's talk ↗</a>
+</header>
+
+<div class="scroll-progress"></div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero section" id="home">
+
+    <div class="hero-top">
+        <span class="eyebrow">COMPUTER ENGINEERING STUDENT</span>
+        <span class="hero-location">BASED IN NEPAL · 2026</span>
+    </div>
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+            <p class="small-intro">
+                A little world of ideas, code & creativity.
+            </p>
+
+            <h1 class="hero-title">
+                Hi, I'm
+                <span class="ritul-name">Ritul.</span>
+            </h1>
+
+            <p class="hero-description">
+                I’m an engineering student exploring the world of
+                development, design and technology — one idea at a time.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#projects" class="primary-button">
+                    Explore my work ↗
+                </a>
+
+                <a href="#about" class="text-link">
+                    Get to know me ↓
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="art-circle circle-one"></div>
+            <div class="art-circle circle-two"></div>
+
+            <div class="flower-frame profile-frame">
+                <img src="{{ url_for('static', filename='image/ritul.jpg') }}"
+                     alt="Ritul's portrait">
+            </div>
+
+            <span class="floating-note note-one">
+                stay curious ✳
+            </span>
+
+            <span class="floating-note note-two">
+                growing every day
+            </span>
+
+            <span class="art-number">01 / 06</span>
+        </div>
+
+    </div>
+
+    <div class="hero-bottom">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-arrow">↓</span>
+        <span>MADE WITH CURIOSITY ♡</span>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+
+    <div class="section-label">
+        <span>01 — A LITTLE ABOUT ME</span>
+        <span>THE PERSON BEHIND THE SCREEN</span>
+    </div>
+
+    <div class="about-layout">
+
+        <div class="about-heading">
+            <p class="eyebrow">HELLO, WORLD!</p>
+
+            <h2>
+                Not just code.
+                <em>A little bit of everything.</em>
+            </h2>
+        </div>
+
+        <div class="about-description">
+            <p>
+                I'm Ritul, a Computer Engineering student who enjoys
+                turning ideas into something real.
+            </p>
+
+            <p>
+                I like learning how things work, experimenting with
+                technology and building projects that solve actual problems.
+            </p>
+
+            <p>
+                Outside coding, you'll probably find me sketching,
+                drawing, writing in my diary or discovering new food.
+            </p>
+
+            <span class="handwritten">still figuring it all out ♡</span>
+        </div>
+
+    </div>
+
+    <div class="about-bottom">
+        <span>CREATIVE MIND</span>
+        <span>ENGINEERING HEART</span>
+        <span>ALWAYS LEARNING</span>
+    </div>
+
+</section>
+
+<!-- JOURNEY DIARY -->
+<section class="journey section" id="journey">
+
+    <div class="section-label">
+        <span>02 — MY JOURNEY</span>
+        <span>EVERYTHING STARTS SOMEWHERE</span>
+    </div>
+
+    <div class="journey-heading">
+        <p class="eyebrow">A WORK IN PROGRESS</p>
+        <h2>Curiosity turned into <em>code.</em></h2>
+        <p>
+            My journey isn't a finished story. It's a collection
+            of things I'm learning, trying and building.
+        </p>
+    </div>
+
+    <div class="diary-scene">
+
+        <div class="diary-book">
+
+            <div class="diary-left">
+                <span class="diary-small-label">A LITTLE NOTE</span>
+
+                <div class="diary-flower">✿</div>
+
+                <h3>Dear visitor,</h3>
+
+                <p>
+                    This is a collection of little beginnings,
+                    things I've learned, projects I've built
+                    and dreams I'm still working towards.
+                </p>
+
+                <span class="diary-signature">— Ritul ♡</span>
+            </div>
+
+            <div class="diary-right">
+
+                <div class="diary-page">
+                    <div class="diary-page-inner">
+                        <span class="diary-page-label">01 / THE BEGINNING</span>
+                        <span class="diary-page-date">MY ENGINEERING JOURNEY</span>
+                        <h3>Computer Engineering student</h3>
+                        <p>
+                            Studying at Cosmos College of Management
+                            and Technology, exploring the world of
+                            computers, programming and technology.
+                        </p>
+                        <span class="diary-page-number">01</span>
+                    </div>
+                </div>
+
+                <div class="diary-page">
+                    <div class="diary-page-inner">
+                        <span class="diary-page-label">02 / LEARNING TO BUILD</span>
+                        <span class="diary-page-date">WEB DEVELOPMENT</span>
+                        <h3>From learning to creating</h3>
+                        <p>
+                            Started exploring HTML, CSS, JavaScript
+                            and React. Learning how websites work
+                            and how to bring ideas to life.
+                        </p>
+                        <span class="diary-page-number">02</span>
+                    </div>
+                </div>
+
+                <div class="diary-page">
+                    <div class="diary-page-inner">
+                        <span class="diary-page-label">03 / BUILDING SOMETHING REAL</span>
+                        <span class="diary-page-date">PERSONAL PROJECT</span>
+                        <h3>Echo Chat</h3>
+                        <p>
+                            Building a real-time messaging application
+                            with authentication, conversations,
+                            message status and Socket.IO.
+                        </p>
+                        <span class="diary-page-number">03</span>
+                    </div>
+                </div>
+
+                <div class="diary-page">
+                    <div class="diary-page-inner">
+                        <span class="diary-page-label">04 / THINKING BIGGER</span>
+                        <span class="diary-page-date">FINAL-YEAR PROJECT CONCEPT</span>
+                        <h3>Civil Evaluation Report System</h3>
+                        <p>
+                            Exploring a system that helps civil
+                            engineers and bank professionals prepare
+                            property evaluation reports and calculate
+                            land values.
+                        </p>
+                        <span class="diary-page-number">04</span>
+                    </div>
+                </div>
+
+                <div class="diary-page">
+                    <div class="diary-page-inner">
+                        <span class="diary-page-label">05 / WHAT'S NEXT?</span>
+                        <span class="diary-page-date">THE JOURNEY CONTINUES</span>
+                        <h3>Still learning. Still creating.</h3>
+                        <p>
+                            Exploring software development,
+                            improving my problem-solving skills
+                            and preparing to become a better engineer.
+                        </p>
+                        <span class="diary-page-number">05</span>
+                    </div>
+                </div>
+
+                <div class="diary-cover" id="diaryCover">
+                    <div class="cover-border">
+                        <span class="cover-top">
+                            A COLLECTION OF LITTLE BEGINNINGS
+                        </span>
+
+                        <div class="cover-flower">✿</div>
+
+                        <h3>My little<br>journey.</h3>
+
+                        <span class="cover-name">RITUL SINGH</span>
+
+                        <span class="cover-bottom">VOL. 01 — 2026</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="diary-controls">
+
+            <button type="button"
+                    class="diary-control"
+                    id="diaryPrev"
+                    disabled>
+                ← Previous
+            </button>
+
+            <span class="diary-progress" id="diaryProgress">
+                COVER
+            </span>
+
+            <button type="button"
+                    class="diary-control"
+                    id="diaryNext">
+                Open diary →
+            </button>
+
+        </div>
+
+        <p class="diary-hint">
+            ✧ Turn the pages to explore my journey ✧
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CURIOSITY / CLICKABLE TULIP -->
+<section class="curiosity-section" id="curiosity">
+
+    <div class="curiosity-heading">
+        <span class="curiosity-label">A LITTLE WORLD OF MINE ✿</span>
+
+        <h2>Curiosity is my <em>superpower.</em></h2>
+
+        <p>
+            Every question leads to something new.
+            A little creativity, a little curiosity,
+            and a lot of things still waiting to be discovered.
+        </p>
+    </div>
+
+    <div class="flower-stage">
+
+        <div class="curiosity-flower">
+
+            <!-- BACK PETALS -->
+            <div class="tulip-petal petal-back-left"></div>
+            <div class="tulip-petal petal-back-right"></div>
+
+            <!-- CLICKABLE FRONT PETALS -->
+            <button type="button"
+                    class="tulip-petal petal-left"
+                    data-skill="frontend"
+                    aria-label="Show frontend skills">
+                <span class="petal-label">Frontend</span>
+            </button>
+
+            <button type="button"
+                    class="tulip-petal petal-center"
+                    data-skill="programming"
+                    aria-label="Show programming skills">
+                <span class="petal-label">Programming</span>
+            </button>
+
+            <button type="button"
+                    class="tulip-petal petal-right"
+                    data-skill="backend"
+                    aria-label="Show backend skills">
+                <span class="petal-label">Backend</span>
+            </button>
+
+            <!-- FLOWER BASE -->
+            <div class="tulip-base"></div>
+
+            <!-- STEM -->
+            <div class="tulip-stem"></div>
+
+            <!-- SYMMETRICAL LEAVES -->
+            <svg class="tulip-leaf tulip-leaf-left" viewBox="0 0 220 200" aria-hidden="true">
+                <defs>
+                    <linearGradient id="leafGradLeft" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#a9c486"/>
+                        <stop offset=".4" stop-color="#719653"/>
+                        <stop offset=".75" stop-color="#4f7a41"/>
+                        <stop offset="1" stop-color="#365e36"/>
+                    </linearGradient>
+                </defs>
+                <path d="M210 196 C218 110 140 30 10 8 C45 60 150 120 210 196 Z" fill="url(#leafGradLeft)"/>
+                <path d="M210 196 C184 115 92 45 10 8 L12 11 C94 48 186 118 213 196 Z" fill="rgba(230,242,200,.55)"/>
+            </svg>
+
+            <svg class="tulip-leaf tulip-leaf-right" viewBox="0 0 220 200" aria-hidden="true">
+                <defs>
+                    <linearGradient id="leafGradRight" x1="1" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#a9c486"/>
+                        <stop offset=".4" stop-color="#719653"/>
+                        <stop offset=".75" stop-color="#4f7a41"/>
+                        <stop offset="1" stop-color="#365e36"/>
+                    </linearGradient>
+                </defs>
+                <path d="M10 196 C2 110 80 30 210 8 C175 60 70 120 10 196 Z" fill="url(#leafGradRight)"/>
+                <path d="M10 196 C36 115 128 45 210 8 L208 11 C126 48 34 118 7 196 Z" fill="rgba(230,242,200,.55)"/>
+            </svg>
+
+        </div>
+
+        <!-- HONEYBEE -->
+        <div class="honeybee" aria-hidden="true">
+            <span class="bee-wing"></span>
+            <span class="bee-wing bee-wing-two"></span>
+            <span class="bee-body"></span>
+        </div>
+
+        <!-- FLOATING DECORATIONS -->
+        <span class="flower-code flower-code-one">&lt;/&gt;</span>
+        <span class="flower-code flower-code-two">{ }</span>
+        <span class="flower-code flower-code-three">✳</span>
+        <span class="flower-code flower-code-four">✧</span>
+
+        <!-- CLICK INSTRUCTION (LEFT SIDE) -->
+        <p class="flower-instruction">
+            ✿ Click a petal to discover what I'm learning
+            <span>→</span>
+        </p>
+
+    </div>
+
+    <!-- SKILL DETAILS APPEAR AFTER CLICKING A PETAL -->
+    <div class="flower-skill-info" id="flowerSkillInfo" hidden>
+        <h3 id="flowerSkillTitle"></h3>
+        <p id="flowerSkillDescription"></p>
+        <div class="skill-list" id="flowerSkillList"></div>
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section class="projects section" id="projects">
+
+    <div class="section-label">
+        <span>03 — SELECTED WORK</span>
+        <span>IDEAS BECOMING REALITY</span>
+    </div>
+
+    <div class="projects-heading">
+        <p class="eyebrow">A FEW THINGS I'VE BEEN BUILDING</p>
+        <h2>Made with <em>curiosity.</em></h2>
+    </div>
+
+    <div class="project-list">
+
+        <article class="project-card reveal">
+
+            <div class="project-visual echo-visual">
+                <span class="visual-label">PROJECT 01</span>
+
+                <div class="chat-preview">
+                    <div class="chat-top">
+                        <span>●</span>
+                        <span>Echo Chat</span>
+                        <span>•••</span>
+                    </div>
+
+                    <div class="chat-bubble left">
+                        Hey! How's your project going?
+                    </div>
+
+                    <div class="chat-bubble right">
+                        Building something exciting ✨
+                    </div>
+
+                    <div class="chat-input">
+                        Type a message...
+                        <span>↗</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-info">
+                <div>
+                    <span class="project-type">FULL STACK · IN DEVELOPMENT</span>
+                    <h3>Echo Chat</h3>
+                    <p>
+                        A real-time messaging application with
+                        authentication, conversations and live
+                        messaging features.
+                    </p>
+                </div>
+
+                <span class="project-arrow">↗</span>
+            </div>
+
+            <div class="project-tech">
+                <span>MongoDB</span>
+                <span>Express</span>
+                <span>React</span>
+                <span>Node.js</span>
+                <span>Socket.IO</span>
+            </div>
+
+        </article>
+
+        <article class="project-card reveal">
+
+            <div class="project-visual civil-visual">
+                <span class="visual-label">PROJECT 02</span>
+
+                <div class="report-preview">
+                    <span class="report-small">PROPERTY EVALUATION</span>
+                    <h4>Evaluation<br>Report.</h4>
+                    <div class="report-line"></div>
+                    <span class="report-caption">
+                        LAND · VALUE · ANALYSIS
+                    </span>
+                </div>
+
+                <div class="report-stamp">IN PROGRESS</div>
+            </div>
+
+            <div class="project-info">
+                <div>
+                    <span class="project-type">FINAL YEAR PROJECT CONCEPT</span>
+                    <h3>Civil Evaluation Report</h3>
+                    <p>
+                        A proposed system to simplify property
+                        evaluation reports and land cost
+                        calculations for professionals.
+                    </p>
+                </div>
+
+                <span class="project-arrow">↗</span>
+            </div>
+
+            <div class="project-tech">
+                <span>Flutter</span>
+                <span>Property Evaluation</span>
+                <span>Database Design</span>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- PERSONAL NOTE -->
+<section class="personal section">
+
+    <div class="personal-content">
+        <span class="eyebrow">A SMALL REMINDER</span>
+
+        <h2>
+            Growing at my own
+            <em>pace.</em>
+        </h2>
+
+        <p>
+            Still learning. Still creating.
+            Still becoming the person I want to be.
+        </p>
+
+        <span class="personal-decoration">♡</span>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+
+    <div class="section-label">
+        <span>04 — SAY HELLO</span>
+        <span>THE NEXT CHAPTER STARTS HERE</span>
+    </div>
+
+    <div class="contact-content">
+        <p class="eyebrow">HAVE AN IDEA?</p>
+
+        <h2>
+            Let's make<br>
+            something <em>meaningful.</em>
+        </h2>
+
+        <a href="mailto:your-email@example.com"
+           class="contact-button">
+            Get in touch ↗
+        </a>
+
+        <!-- GITHUB AND PHONE LINKS -->
+        <div class="contact-links">
+
+            <a href="https://github.com/RitulSingh034"
+               class="contact-social-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                <span class="social-icon">⌘</span>
+                GitHub · RitulSingh034 ↗
+            </a>
+
+            <a href="tel:98420300078"
+               class="contact-social-link">
+                <span class="social-icon">☎</span>
+                98420300078
+            </a>
+
+        </div>
+    </div>
+
+    <footer>
+        <a href="#home" class="logo">R<span>.</span></a>
+
+        <p>Designed & built with curiosity ♡</p>
+
+        <span>© 2026 Ritul Singh</span>
+    </footer>
+
+</section>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<!-- DIARY PAGE TURNING -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cover = document.getElementById("diaryCover");
+
+    const pages = Array.from(
+        document.querySelectorAll(".journey .diary-page")
+    );
+
+    const nextButton = document.getElementById("diaryNext");
+    const prevButton = document.getElementById("diaryPrev");
+    const progress = document.getElementById("diaryProgress");
+
+    if (!cover || !nextButton || !prevButton || !progress) return;
+
+    let currentPage = 0;
+    let opened = false;
+    let busy = false;
+
+    const totalPages = pages.length;
+
+    function setupPages() {
+        pages.forEach((page, index) => {
+            page.style.zIndex = totalPages - index;
+        });
+
+        cover.style.zIndex = totalPages + 5;
+    }
+
+    function updateControls() {
+
+        prevButton.disabled = !opened || currentPage === 0;
+
+        nextButton.disabled =
+            opened && currentPage === totalPages;
+
+        if (!opened) {
+            progress.textContent = "COVER";
+            nextButton.textContent = "Open diary →";
+        }
+
+        else if (currentPage === totalPages) {
+            progress.textContent = "THE END ✧";
+            nextButton.textContent = "Finished ♡";
+        }
+
+        else {
+            progress.textContent =
+                String(currentPage + 1).padStart(2, "0") +
+                " / " +
+                String(totalPages).padStart(2, "0");
+
+            nextButton.textContent = "Next page →";
+        }
+    }
+
+    function openBook() {
+
+        if (opened || busy) return;
+
+        busy = true;
+        opened = true;
+
+        cover.classList.add("is-open");
+
+        updateControls();
+
+        setTimeout(() => {
+            cover.style.zIndex = "0";
+            busy = false;
+        }, 1350);
+    }
+
+    function turnNext() {
+
+        if (!opened) {
+            openBook();
+            return;
+        }
+
+        if (busy || currentPage >= totalPages) return;
+
+        busy = true;
+
+        const page = pages[currentPage];
+
+        page.style.zIndex = totalPages + 10;
+        page.classList.add("is-flipped");
+
+        currentPage++;
+
+        updateControls();
+
+        setTimeout(() => {
+            page.style.zIndex = currentPage;
+            busy = false;
+        }, 1100);
+    }
+
+    function turnPrevious() {
+
+        if (!opened || busy || currentPage <= 0) return;
+
+        busy = true;
+
+        currentPage--;
+
+        const page = pages[currentPage];
+
+        page.style.zIndex = totalPages + 10;
+        page.classList.remove("is-flipped");
+
+        updateControls();
+
+        setTimeout(() => {
+            page.style.zIndex = totalPages - currentPage;
+            busy = false;
+        }, 1100);
+    }
+
+    nextButton.addEventListener("click", turnNext);
+    prevButton.addEventListener("click", turnPrevious);
+    cover.addEventListener("click", openBook);
+
+    document.querySelector(".journey .diary-right")
+        .addEventListener("click", function (event) {
+            if (event.target.closest(".diary-cover")) return;
+            turnNext();
+        });
+
+    document.querySelector(".journey .diary-left")
+        .addEventListener("click", turnPrevious);
+
+    setupPages();
+    updateControls();
+
+});
+</script>
+
+<!-- TULIP PETAL INTERACTION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const petals = document.querySelectorAll(".tulip-petal[data-skill]");
+
+    const infoPanel = document.getElementById("flowerSkillInfo");
+    const title = document.getElementById("flowerSkillTitle");
+    const description = document.getElementById("flowerSkillDescription");
+    const skillList = document.getElementById("flowerSkillList");
+
+    const skills = {
+
+        frontend: {
+            title: "Frontend Development ✿",
+            description: "The visual side of web development — creating layouts, designing interfaces and making websites interactive.",
+            items: ["HTML", "CSS", "JavaScript", "React"]
+        },
+
+        backend: {
+            title: "Backend Development ⌘",
+            description: "Learning how the behind-the-scenes parts of applications work, including servers, APIs, databases and authentication.",
+            items: ["Node.js", "Express.js", "MongoDB", "Python"]
+        },
+
+        programming: {
+            title: "Programming Fundamentals ✧",
+            description: "Building problem-solving skills and understanding programming concepts through practice and small projects.",
+            items: ["C", "C++", "Java", "Python"]
+        }
+
+    };
+
+    petals.forEach(function (petal) {
+
+        petal.addEventListener("click", function () {
+
+            const selectedSkill = petal.dataset.skill;
+            const skill = skills[selectedSkill];
+
+            if (!skill) return;
+
+            title.textContent = skill.title;
+            description.textContent = skill.description;
+
+            skillList.innerHTML = "";
+
+            skill.items.forEach(function (item) {
+                const tag = document.createElement("span");
+                tag.textContent = item;
+                skillList.appendChild(tag);
+            });
+
+            infoPanel.hidden = false;
+
+            petals.forEach(function (item) {
+                item.classList.remove("is-selected");
+            });
+
+            petal.classList.add("is-selected");
+
+            infoPanel.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>
